@@ -74,8 +74,8 @@ footer{position:relative;margin-top:2rem;font-family:var(--mono);font-size:10px;
     </div>
     <h1>Como ser o <u>primeiro empresário</u> do teu filho.</h1>
     <p class="meta">Eu mostro o que todo pai precisa entender pra conduzir a carreira do filho no futebol. Com o guia da FIFA pra pais e agentes, que eu traduzi.</p>
-    <div class="pills"><span>R$ 59</span><span id="vagas">20 vagas</span></div>
-    <a class="cta" id="cta" href="https://francisklock.com.br/gestor-da-carreira.html?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=primeiro-empresario"><span id="cta-t">Quero me inscrever</span><span aria-hidden="true">&rarr;</span></a>
+    <div class="pills"><span>R$ 59</span><span id="vagas">Vagas esgotadas</span></div>
+    <a class="cta" id="cta" href="https://francisklock.com.br/gestor-da-carreira-lista-de-espera.html?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=primeiro-empresario"><span id="cta-t">Me avise se abrir vaga</span><span aria-hidden="true">&rarr;</span></a>
   </section>
 
   <nav class="links" aria-label="Outros links">
@@ -91,18 +91,17 @@ footer{position:relative;margin-top:2rem;font-family:var(--mono);font-size:10px;
 </main>
 <footer>francisklock.com.br</footer>
 
-<!-- Lê as vagas do mesmo arquivo de configuração da página do evento. Se falhar, fica o texto padrão. -->
+<!-- Lê as vagas do mesmo arquivo de configuração da página do evento. Se falhar, fica o texto padrão (esgotado). -->
 <script src="https://francisklock.com.br/evento-config.js" onerror="void 0"></script>
 <script>
 try {
   if (typeof CONFIG !== "undefined") {
     var r = CONFIG.vagasRestantes, t = CONFIG.vagasTotal;
-    if (r <= 0) {
-      document.getElementById("vagas").textContent = "Vagas esgotadas";
-      document.getElementById("cta-t").textContent = "Lista de espera";
-    } else if (r < t) {
-      document.getElementById("vagas").textContent = "Restam " + r + " vagas";
-    }
+    var base = "?utm_source=instagram&utm_medium=bio&utm_campaign=primeiro-empresario";
+    var soldout = r <= 0;
+    document.getElementById("vagas").textContent = soldout ? "Vagas esgotadas" : (r < t ? "Restam " + r + " vagas" : t + " vagas");
+    document.getElementById("cta-t").textContent = soldout ? "Me avise se abrir vaga" : "Quero me inscrever";
+    document.getElementById("cta").href = "https://francisklock.com.br/" + (soldout ? "gestor-da-carreira-lista-de-espera.html" : "gestor-da-carreira.html") + base;
   }
 } catch (e) {}
 </script>

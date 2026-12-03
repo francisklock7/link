@@ -1,26 +1,28 @@
 LINK TREE | link.francisklock.com.br
 
-Esta pasta e um projeto separado do site principal. Tem um arquivo so: index.html
+Projeto separado do site principal. Um arquivo: index.html
 
-COMO COLOCAR NO AR
-1. No Vercel, crie um projeto novo e suba esta pasta
-   (do mesmo jeito que voce subiu o site principal).
-2. No projeto novo, va em Settings > Domains e adicione:
-   link.francisklock.com.br
-   Como o dominio ja usa os nameservers do Vercel, o registro e criado
-   automaticamente. Nao precisa mexer no Registro.br.
-3. Espere alguns minutos e abra link.francisklock.com.br no celular.
-4. Troque o link da bio do Instagram por link.francisklock.com.br
+COMO ATUALIZAR
+No Vercel, abra o projeto do link tree e suba esta pasta de novo (substitui o index.html).
+O dominio link.francisklock.com.br ja esta apontado, nao precisa mexer em DNS.
 
-OS DOIS BOTOES
-Mentoria:    https://francisklock.com.br/mentoria.html?utm_source=instagram&utm_medium=bio
-Site oficial: https://francisklock.com.br/
+O QUE MUDOU
+- O evento "Como ser o primeiro empresario do teu filho" virou o destaque no topo (card amarelo).
+- Mentoria e Site oficial seguem abaixo, como links secundarios.
 
-O link da mentoria leva a marcacao de origem. Cada candidatura que chegar
-no Formspree vem com utm_source=instagram e utm_medium=bio, entao voce
-sabe quantas vieram da bio.
+VAGAS AUTOMATICAS
+O link tree le o arquivo https://francisklock.com.br/evento-config.js (o mesmo da pagina do evento).
+Quando tu mudar vagasRestantes la, o link tree acompanha:
+ - 20: mostra "20 vagas" e o botao "Quero me inscrever"
+ - menos de 20: mostra "Restam X vagas"
+ - 0 (ESGOTADO, como esta agora): mostra "Vagas esgotadas" e o botao vira "Me avise se abrir vaga", que leva pra pagina de lista de espera
+O evento-config.js precisa estar no ar no site principal. Se ele nao carregar, o link tree mostra "Vagas esgotadas" e o botao de lista de espera.
+IMPORTANTE: suba primeiro o site principal (com o evento-config.js novo) e depois o link tree.
 
-PARA TROCAR OU ACRESCENTAR UM LINK
-Copie um bloco <a class="btn ..."> dentro de <nav class="links"> e troque
-o href, o titulo e o subtitulo. A classe btn-primary e o botao branco
-de destaque, a btn-secondary e o botao com borda.
+LINK DO EVENTO (com marcacao de origem)
+https://francisklock.com.br/gestor-da-carreira.html?utm_source=instagram&utm_medium=bio&utm_campaign=primeiro-empresario
+(Esgotado, o botao leva a gestor-da-carreira-lista-de-espera.html com a mesma marcacao.)
+As inscricoes que vierem da bio chegam no Formspree com essa origem.
+
+DEPOIS DO EVENTO
+Quando o evento acabar, troque o card amarelo por outro destaque ou tire o bloco <section class="event">.
